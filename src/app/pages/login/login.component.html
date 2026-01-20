@@ -1,0 +1,26 @@
+<div class="container-fluid card login-container">
+    <h3 class="text-center">Login</h3>
+    <hr>
+    <div class="alert alert-danger" role="alert" *ngIf="errorMsg.length">
+        <p *ngFor="let msg of errorMsg">{{ msg }}</p>
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" placeholder="name@example.com" [(ngModel)]="authRequest.email">
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" placeholder="********" [(ngModel)]="authRequest.password">
+    </div>
+    <div class="d-flex justify-content-between mb-3">
+        <button type="button" class="btn btn-primary" (click)="login()">
+          <i class="fas fa-sign-in-alt"></i> Sign in
+        </button>
+        <div>
+            Dont't have an account?&nbsp;
+            <button type="button" class="btn btn-link" (click)="register()">
+             Register
+            </button>
+        </div>
+    </div>
+</div>
